@@ -74,9 +74,10 @@ fun MainScreen(model: AppViewModel, onRetry: () -> Unit, onSaveToHealthChange: (
                 // Recovery comes first so a pairing problem isn't hidden below the settings.
                 Recovery(state, model.permissionMessage, onRetry)
                 ReadingCard(state)
+                // Kept next to the reading so a failed save is hard to miss.
+                HealthStatus(saveState)
                 MeasurementControls(model, state)
                 Settings(model, state, onSaveToHealthChange)
-                HealthStatus(saveState)
             }
         }
     }

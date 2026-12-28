@@ -237,6 +237,9 @@ class AndroidCuffLink(private val context: Context) : CuffLink {
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 when {
                     !wasConnected -> listener?.onConnectionFailed("Connection failed ($status). Retry with the cuff awake and nearby.")
+                    status == LINK_LOST ->
+                        if (ready) listener?.onDisconnected()
+                        else listener?.onConnectionFailed("Lost the connection to the cuff. Keep it awake and nearby, then retry.")
                     // When the cuff refuses to pair, Android drops the link without answering the request.
                     !ready && inFlight == Request.Subscribe -> listener?.onConnectionFailed(PAIRING_HELP)
                     else -> listener?.onDisconnected()
@@ -319,6 +322,9 @@ class AndroidCuffLink(private val context: Context) : CuffLink {
         private val BATTERY_LEVEL = uuid16("2a19")
         private val CLIENT_CONFIG = uuid16("2902")
         private val CONTROL = UUID.fromString("583cb5b3-875d-40ed-9098-c39eb0c1983d")
+
+        /** The cuff went quiet: out of range, asleep or switched off. */
+        private const val LINK_LOST = 0x08
 
         /** ATT security errors, plus Android's own GATT_AUTH_FAIL (0x89). */
         fun isPairingError(status: Int) = status in setOf(0x05, 0x08, 0x0C, 0x0F, 0x89)
