@@ -13,9 +13,21 @@ android {
         applicationId = "io.github.jasonlshelton.librearm"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        // Matches the iOS release this port is based on.
-        versionName = "1.7.1"
+        // Raise both for every release. The GitHub release tag must equal versionName.
+        // The first part is the iOS release this port is based on.
+        versionCode = 2
+        versionName = "1.7.1-android.1"
+    }
+    // The signing key is never kept in the repo. Without these variables the release APK is unsigned.
+    val keystore = System.getenv("LIBREARM_KEYSTORE")
+    if (keystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("LIBREARM_KEYSTORE_PASSWORD")
+            keyAlias = "librearm"
+            keyPassword = System.getenv("LIBREARM_KEYSTORE_PASSWORD")
+        }
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("release")
     }
     buildFeatures {
         compose = true
