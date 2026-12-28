@@ -15,8 +15,8 @@ android {
         targetSdk = 36
         // Raise both for every release. The GitHub release tag must equal versionName.
         // The first part is the iOS release this port is based on.
-        versionCode = 2
-        versionName = "1.7.1-android.1"
+        versionCode = 3
+        versionName = "1.7.1-android.2"
     }
     // The signing key is never kept in the repo. Without these variables the release APK is unsigned.
     val keystore = System.getenv("LIBREARM_KEYSTORE")

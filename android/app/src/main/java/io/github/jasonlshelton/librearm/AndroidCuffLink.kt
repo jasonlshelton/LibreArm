@@ -141,7 +141,15 @@ class AndroidCuffLink(private val context: Context) : CuffLink {
             log("Scan failed: $errorCode")
             if (!scanning) return
             scanning = false
-            listener?.onConnectionFailed("Bluetooth scan failed ($errorCode). Wait a moment, then retry.")
+            listener?.onConnectionFailed(
+                // Android shares a limited number of scans between all apps, and some apps never release theirs.
+                if (errorCode == SCAN_FAILED_APPLICATION_REGISTRATION_FAILED) {
+                    "The phone couldn't start a Bluetooth scan, often because other apps are using them all. " +
+                        "Restart the phone, then try again."
+                } else {
+                    "Bluetooth scan failed ($errorCode). Wait a moment, then retry."
+                }
+            )
         }
     }
 
